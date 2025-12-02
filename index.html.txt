@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoxyleGfx.com - Boutique de Miniatures YouTube</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        header {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #fff;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            font-family: "Impact", sans-serif;
+            color: white;
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        h2 {
+            font-size: 32px;
+            border-left: 5px solid white;
+            padding-left: 12px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(255,255,255,0.05);
+            transition: 0.2s;
+        }
+
+        .product:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(255,255,255,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product .info {
+            padding: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: black;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        form {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            background: black;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: white;
+        }
+
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 25px;
+            color: white;
+            margin-top: 40px;
+            border-top: 2px solid white;
+        }
+
+        .paypal-box {
+            background: #fff;
+            color: black;
+            padding: 6px 10px;
+            display: inline-block;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">NGFX</div>
+    <nav>
+        <a href="#produits">Produits</a>
+        <a href="#commande">Commander</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2 id="produits">Miniatures disponibles</h2>
+
+    <div class="grid">
+        <!-- PRODUIT 1 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/600x350?text=Miniature+VLOG" alt="">
+            <div class="info">
+                <h3>Miniature Vlog</h3>
+                <p>Miniature moderne pour vlog YouTube.</p>
+                <div class="price">10€</div>
+                <button onclick="order('Miniature Vlog', 10)">Commander</button>
+            </div>
+        </div>
+
+        <!-- PRODUIT 2 -->
+        <div class="product">
+            <img src="https://via.placeholder.com/600x350?text=Miniature+Fortnite" alt="">
+            <div class="info">
+                <h3>Miniature Fortnite</h3>
+                <p>Miniature dynamique Fortnite pour attirer les clics.</p>
+                <div class="price">10€</div>
+                <button onclick="order('Miniature Fortnite', 10)">Commander</button>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="commande">Passer une commande</h2>
+
+    <form onsubmit="sendToPayPal(event)">
+        <label>Type de miniature</label>
+        <input id="type" type="text" required>
+
+        <label>Votre email</label>
+        <input id="email" type="email" required>
+
+        <label>Instructions</label>
+        <textarea id="details" rows="5" placeholder="Dites-moi ce que vous voulez exactement..."></textarea>
+
+        <button type="submit">Payer via PayPal</button>
+    </form>
+
+    <div style="margin-top:15px;">
+        <span class="paypal-box">Paiement sécurisé via PayPal ✓</span>
+    </div>
+</div>
+
+<footer id="contact">
+    © 2025 NoxyleGfx.com — Création de miniatures YouTube professionnelles.
+</footer>
+
+<script>
+function order(type, price) {
+    document.getElementById("type").value = type + " - " + price + "€";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function sendToPayPal(event) {
+    event.preventDefault();
+    
+    const type = document.getElementById("type").value;
+    const email = document.getElementById("email").value;
+    const details = document.getElementById("details").value;
+
+    // Redirection vers PayPal (bouton de paiement simple)
+    window.location.href = 
+        "https://www.paypal.com/paypalme/" + 
+        "VOTRE_PSEUDO_PAYPAL" + 
+        "/10EUR";
+
+    alert("Vous allez être redirigé vers PayPal pour finaliser le paiement.");
+}
+</script>
+
+</body>
+</html>
